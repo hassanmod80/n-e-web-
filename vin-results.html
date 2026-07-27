@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>نتائج بحث رقم الهيكل (VIN) | قطع الجنوب</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium Styles -->
+    <link rel="stylesheet" href="style.css?v=ux135">
+    
+    <style>
+        .vin-success-banner {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.2) 100%);
+            border: 1px solid #4CAF50;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .vin-success-banner i {
+            color: #4CAF50;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .vin-title {
+            color: #4CAF50;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .vin-details {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .vin-badge {
+            background: var(--color-surface);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--color-text-main);
+            border: 1px solid var(--color-border);
+        }
+        
+        #error-banner {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #F44336;
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+            display: none;
+        }
+        #error-banner i {
+            color: #F44336;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">
+                    <strong data-translate="logo_text">قطع الجنوب</strong>
+                    <small>قطع غيار موثوقة</small>
+                </span>
+            </a>
+            <div class="global-search-container">
+                <div class="global-search-input" style="position: relative;">
+                    <input type="text" id="global-search-input" placeholder="ابحث برقم القطعة (OEM)، الاسم، أو رقم الهيكل (VIN)..." data-translate-placeholder="search_placeholder" autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div id="global-search-loading" class="global-search-loading" hidden>
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري البحث...
+                    </div>
+                    <div id="global-search-vin-notice" class="global-search-vin-notice" hidden>
+                        <i class="fa-solid fa-car"></i> <span id="vin-vehicle-name"></span>
+                    </div>
+                    <div id="global-search-list"></div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon cart-trigger" type="button" aria-label="السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge cart-badge" style="display:none">0</span>
+                </button>
+                <button class="mobile-menu-btn" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="القائمة الرئيسية">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" data-translate="home">الرئيسية</a>
+                    <div class="dropdown">
+                        <a href="#" class="nav-link"><span data-translate="brands">الماركات</span> <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="brands-dropdown-menu"></div>
+                    </div>
+                    <a href="collection.html" class="nav-link" data-translate="all_parts">جميع القطع</a>
+                    <a href="about.html" class="nav-link" data-translate="about">عن المتجر</a>
+                    <a href="contact.html" class="nav-link" data-translate="contact">تواصل معنا</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <!-- Loading State -->
+        <div id="loading-state" class="text-center" style="padding: 100px;">
+            <i class="fa-solid fa-microchip fa-spin fa-4x" style="color: var(--color-primary)"></i>
+            <h3 class="mt-2" data-translate="loading_msg">جاري فك تشفير رقم الهيكل والبحث في قاعدة البيانات...</h3>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-banner">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <h2 data-translate="vin_error">عذراً، لم نتمكن من التعرف على السيارة</h2>
+            <p id="error-text" class="text-muted mt-1">رقم الهيكل غير صحيح أو غير موجود في قاعدة بياناتنا.</p>
+            <a href="index.html" class="btn btn-outline mt-2" data-translate="back_to_search">العودة للبحث</a>
+        </div>
+
+        <!-- Success State -->
+        <div id="success-content" style="display: none;">
+            
+            <div class="vin-success-banner animate-fade-up">
+                <i class="fa-solid fa-circle-check"></i>
+                <h2 class="vin-title" data-translate="vin_success_title">تم التعرف على سيارتك بنجاح!</h2>
+                <p>جميع القطع المعروضة بالأسفل متطابقة بنسبة 100% مع سيارتك.</p>
+                
+                <div class="vin-details">
+                    <div class="vin-badge"><i class="fa-solid fa-barcode text-muted"></i> <span id="res-vin"></span></div>
+                    <div class="vin-badge"><i class="fa-solid fa-car text-muted"></i> <span data-translate="vin_info_brand">الماركة:</span> <span id="res-brand"></span></div>
+                    <div class="vin-badge"><i class="fa-solid fa-car-side text-muted"></i> <span data-translate="vin_info_model">الموديل:</span> <span id="res-model"></span></div>
+                    <div class="vin-badge"><i class="fa-regular fa-calendar text-muted"></i> <span data-translate="vin_info_year">سنة الصنع:</span> <span id="res-year"></span></div>
+                    <div class="vin-badge"><i class="fa-solid fa-gear text-muted"></i> <span data-translate="vin_info_engine">المحرك:</span> <span id="res-engine"></span></div>
+                    <div class="vin-badge" id="res-match-badge" style="display:none;"></div>
+                </div>
+                <p id="vin-match-note" class="text-muted" style="margin-top:16px; display:none;"></p>
+            </div>
+
+            <!-- Compatible Parts -->
+            <div class="section-header mt-3">
+                <h2 class="section-title" data-translate="all_parts">القطع المتوافقة تماماً</h2>
+            </div>
+            
+            <div class="products-grid mb-3" id="vin-products-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-shell">
+            <div class="footer-brand-block">
+                <a href="index.html" class="logo">
+                    <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">
+                        <strong data-translate="logo_text">قطع الجنوب</strong>
+                        <small>قطع غيار السيارات الصينية</small>
+                    </span>
+                </a>
+                <p class="footer-tag">صور معتمدة · توافق موثّق · توصيل لجميع المناطق</p>
+            </div>
+            <ul class="footer-links-inline">
+                <li><a href="collection.html" data-translate="all_parts">جميع القطع</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                <li><a href="policy.html" data-translate="footer_policy_return">سياسة الاسترجاع</a></li>
+            </ul>
+            <p class="footer-copy" data-translate="copyright">&copy; 2026 قطع الجنوب — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <!-- Content handled by app.js?v=ux135 -->
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> <span data-translate="cart_title">سلة المشتريات</span></h3>
+            <button class="close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-translate="total">المجموع:</span>
+                <span id="cart-total-price">0.00 ر.س</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()" data-translate="checkout_btn">إتمام الطلب بأمان</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=ux135"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const vin = urlParams.get('vin');
+            const loading = document.getElementById('loading-state');
+            const errorBanner = document.getElementById('error-banner');
+            const errorText = document.getElementById('error-text');
+            const successContent = document.getElementById('success-content');
+
+            const showError = (message) => {
+                loading.style.display = 'none';
+                successContent.style.display = 'none';
+                errorBanner.style.display = 'block';
+                errorText.innerText = message || 'رقم الهيكل غير صحيح أو لم نتمكن من فك تشفيره.';
+            };
+
+            if (!vin) {
+                showError('لم يتم تمرير رقم الهيكل. ارجع للصفحة الرئيسية وأدخل الرقم مرة أخرى.');
+                return;
+            }
+
+            if (!/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin.replace(/[^A-Za-z0-9]/g, ''))) {
+                showError('رقم الهيكل غير صحيح. يجب أن يتكون من 17 خانة أبجدية رقمية (بدون الحروف I و O و Q).');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/vin/decode?vin=${encodeURIComponent(vin)}`);
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    throw new Error(data.error || data.message || 'تعذر فك تشفير رقم الهيكل.');
+                }
+
+                const vehicle = data.vehicle || {};
+                const decoded = data.decoded || {};
+
+                document.getElementById('res-vin').innerText = data.vin || vin;
+                document.getElementById('res-brand').innerText = vehicle.brand || decoded.brand || '-';
+                document.getElementById('res-model').innerText = vehicle.model || decoded.model || '-';
+                document.getElementById('res-year').innerText = vehicle.year || decoded.year || '-';
+                document.getElementById('res-engine').innerText = vehicle.engine || decoded.engine || 'غير متوفر';
+
+                const matchBadge = document.getElementById('res-match-badge');
+                const matchNote = document.getElementById('vin-match-note');
+                if (vehicle.matched || data.has_local_fitment) {
+                    matchBadge.style.display = 'inline-flex';
+                    matchBadge.innerHTML = '<i class="fa-solid fa-check"></i> متوافق مع قاعدة بياناتنا';
+                    matchNote.style.display = 'none';
+                } else {
+                    matchBadge.style.display = 'inline-flex';
+                    matchBadge.innerHTML = '<i class="fa-solid fa-circle-info"></i> تم فك التشفير خارجياً';
+                    matchNote.style.display = 'block';
+                    matchNote.innerText = 'تم التعرف على المركبة من خدمة فك التشفير، لكن لم نعثر على تطابق محلي دقيق بعد. نعرض أقرب القطع المتاحة حسب الموديل إن وُجدت.';
+                }
+
+                const normalizeSearchProduct = (product) => ({
+                    id: product.id,
+                    name_ar: product.name_ar,
+                    image_url: product.image || product.image_url,
+                    price: product.price_amount || product.price,
+                    price_label: product.price_label || product.price,
+                    oem_number: product.oem_number,
+                    brand: product.brand ? (typeof product.brand === 'string' ? { name_ar: product.brand } : product.brand) : null,
+                    category: product.category ? (typeof product.category === 'string' ? { name_ar: product.category } : product.category) : null,
+                    can_checkout: product.can_checkout,
+                    salla_product_id: product.salla_product_id,
+                });
+
+                let currentVinParts = [];
+
+                window.renderCurrentPageProducts = () => {
+                    const grid = document.getElementById('vin-products-grid');
+                    if (!grid) return;
+                    if (currentVinParts.length === 0) {
+                        grid.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fa-solid fa-car-on"></i>
+                                <h3>${getTranslation('vin_no_match')}</h3>
+                                <p>جرّب البحث اليدوي بالماركة والموديل من الصفحة الرئيسية.</p>
+                                <a class="btn btn-outline" href="index.html">العودة للبحث</a>
+                            </div>`;
+                    } else {
+                        grid.innerHTML = currentVinParts.map(createProductCardHtml).join('');
+                        refreshInteractionButtons();
+                    }
+                };
+
+                let parts = [];
+                if (vehicle.id) {
+                    const partsRes = await fetch(`${API_BASE}/search?vehicle_id=${vehicle.id}`);
+                    const partsPayload = await partsRes.json();
+                    parts = (partsPayload.results || []).map(normalizeSearchProduct);
+                } else if (data.brand?.id || decoded.brand || decoded.model) {
+                    const params = new URLSearchParams();
+                    if (data.brand?.id) params.set('brand_id', data.brand.id);
+                    if (decoded.year && decoded.year !== '-') params.set('year', decoded.year);
+                    if (!data.brand?.id && (decoded.brand || decoded.model)) {
+                        params.set('q', [decoded.brand, decoded.model].filter(Boolean).join(' '));
+                    }
+                    params.set('per_page', '24');
+                    const partsRes = await fetch(`${API_BASE}/storefront/products?${params.toString()}`);
+                    const partsPayload = await partsRes.json();
+                    parts = (partsPayload.data || []).map(normalizeSearchProduct);
+                }
+
+                currentVinParts = parts.filter(p => p.image_url);
+                window.renderCurrentPageProducts();
+
+                loading.style.display = 'none';
+                successContent.style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                showError(err.message || 'تعذر فك تشفير رقم الهيكل. تحقق من الرقم وحاول مرة أخرى.');
+            }
+        });
+    </script>
+</body>
+</html>

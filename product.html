@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>تفاصيل القطعة | قطع الجنوب</title>
+    <meta name="description" content="تفاصيل قطعة غيار سيارة صينية مع رقم OEM وصور معتمدة وبيانات توافق المركبات.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="product.html">
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="تفاصيل القطعة | قطع الجنوب">
+    <meta property="og:description" content="قطعة غيار بصور معتمدة وبيانات OEM وتوافق موثق.">
+    <meta property="og:image" content="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=ux135">
+    <style>
+        .product-page {
+            padding-block: 60px 80px;
+            padding-inline: 20px;
+            min-width: 0;
+        }
+        .product-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 48px;
+            align-items: start;
+        }
+        .product-gallery {
+            background: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            padding: 18px;
+            border: 1px solid var(--color-border);
+            position: sticky;
+            top: 90px;
+        }
+        .gallery-main {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+            margin-bottom: 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 20px;
+            cursor: zoom-in;
+        }
+        .gallery-main img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .gallery-main:hover img { transform: scale(1.02); }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(15,18,26,0.78);
+            color: #fff;
+            display: none;
+            place-items: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .gallery-nav.prev { right: 12px; }
+        .gallery-nav.next { left: 12px; }
+        .gallery-main.has-many .gallery-nav { display: grid; }
+        .gallery-zoom-btn,
+        .gallery-counter {
+            position: absolute;
+            z-index: 2;
+            background: rgba(15,18,26,0.78);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+        .gallery-zoom-btn {
+            top: 12px;
+            left: 12px;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .gallery-counter {
+            bottom: 12px;
+            left: 12px;
+            padding: 6px 12px;
+        }
+        .gallery-thumbs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .gallery-thumbs button {
+            width: 74px;
+            height: 74px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 6px;
+            background: #fff;
+            cursor: pointer;
+        }
+        .gallery-thumbs button.active,
+        .gallery-thumbs button:hover {
+            border-color: var(--color-primary);
+        }
+        .gallery-thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .product-action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .action-pill {
+            flex: 1;
+            min-width: 140px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            background: rgba(255,255,255,0.03);
+            color: var(--color-text-main);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all .2s ease;
+        }
+        .action-pill:hover,
+        .action-pill.active {
+            border-color: rgba(255,106,0,0.55);
+            background: rgba(255,106,0,0.12);
+            color: #ffb27a;
+        }
+        .action-pill .action-pill-icon,
+        .action-pill .ui-icon,
+        #btn-add .ui-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .action-pill.active .action-pill-icon,
+        .action-pill.active .ui-icon {
+            color: #ff6b6b;
+        }
+        @media (max-width: 992px) {
+            .product-layout { grid-template-columns: 1fr; gap: 28px; }
+            .product-gallery { position: static; }
+            .policy-grid { grid-template-columns: 1fr; }
+            .gallery-main { min-height: 280px; }
+            .action-pill { min-width: 0; flex: 1 1 calc(50% - 5px); }
+            .fitment-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .product-section-card { padding: 18px 14px; }
+            .product-section-card h2 { font-size: 1.15rem; }
+        }
+        @media (max-width: 480px) {
+            .product-page { padding-block: 28px 56px; padding-inline: 14px; }
+            .product-specs { padding: 14px; }
+            .spec-item { flex-direction: column; gap: 4px; }
+            .add-to-cart-widget { flex-direction: column; }
+            .qty-input { width: 100%; min-height: 48px; }
+            .btn-add-large { width: 100%; }
+            .action-pill { flex: 1 1 100%; }
+        }
+        .product-info {
+            min-width: 0;
+        }
+        .product-info h1 {
+            font-size: clamp(1.35rem, 3.6vw, 2.2rem);
+            margin-bottom: 12px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .product-brand-badge {
+            display: inline-block;
+            max-width: 100%;
+            padding: 5px 15px;
+            background: rgba(255,87,34,0.1);
+            color: var(--color-primary);
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .product-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .meta-chip {
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            background: rgba(255,255,255,0.03);
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+        .meta-chip.in-stock { color: #4CAF50; border-color: rgba(76,175,80,.35); }
+        .meta-chip.out-stock { color: #F44336; border-color: rgba(244,67,54,.35); }
+        .product-price-large {
+            font-size: clamp(1.5rem, 4vw, 2.4rem);
+            color: var(--color-primary);
+            font-weight: 800;
+            font-family: var(--font-en);
+            margin: 12px 0 20px;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+        .product-short-desc {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+        .product-name-en {
+            color: rgba(245,246,250,0.55);
+            margin: -8px 0 14px;
+            font-size: 0.95rem;
+        }
+        .product-brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .product-brand-badge .brand-mini-logo {
+            width: 40px;
+            height: 40px;
+        }
+        .fitment-summary {
+            color: var(--color-text-muted);
+            margin: -6px 0 14px;
+            font-size: 0.92rem;
+        }
+        .spec-item.is-empty { display: none; }
+        .product-specs {
+            background: var(--color-surface);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--color-border);
+            min-width: 0;
+        }
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            flex-wrap: wrap;
+        }
+        .spec-item:last-child { border-bottom: none; }
+        .spec-label {
+            color: var(--color-text-muted);
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+        .spec-value {
+            font-weight: 600;
+            text-align: start;
+            flex: 1 1 140px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .add-to-cart-widget {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .qty-input {
+            width: 80px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            color: #fff;
+            text-align: center;
+            font-size: 1.2rem;
+            border-radius: var(--border-radius-pill);
+        }
+        .btn-add-large { flex: 1; font-size: 1.1rem; }
+        .product-extra-sections {
+            margin-top: 48px;
+            display: grid;
+            gap: 24px;
+        }
+        .product-section-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: 24px;
+        }
+        .product-section-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .fitment-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .fitment-table th,
+        .fitment-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: right;
+        }
+        .fitment-table th {
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+        .policy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .policy-box {
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            padding: 18px;
+            background: rgba(255,255,255,0.02);
+        }
+        .policy-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: var(--color-primary);
+        }
+        .policy-box p {
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin: 0;
+        }
+        .oem-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .oem-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255,87,34,0.12);
+            color: var(--color-primary);
+            font-family: var(--font-en);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">
+                    <strong data-translate="logo_text">قطع الجنوب</strong>
+                    <small>قطع غيار موثوقة</small>
+                </span>
+            </a>
+            <div class="global-search-container">
+                <div class="global-search-input" style="position: relative;">
+                    <input type="text" id="global-search-input" placeholder="ابحث برقم القطعة (OEM)، الاسم، أو رقم الهيكل (VIN)..." data-translate-placeholder="search_placeholder" autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div id="global-search-loading" class="global-search-loading" hidden>
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري البحث...
+                    </div>
+                    <div id="global-search-vin-notice" class="global-search-vin-notice" hidden>
+                        <i class="fa-solid fa-car"></i> <span id="vin-vehicle-name"></span>
+                    </div>
+                    <div id="global-search-list"></div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon cart-trigger" type="button" aria-label="السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge cart-badge" style="display:none">0</span>
+                </button>
+                <button class="mobile-menu-btn" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="القائمة الرئيسية">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" data-translate="home">الرئيسية</a>
+                    <div class="dropdown">
+                        <a href="#" class="nav-link"><span data-translate="brands">الماركات</span> <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="brands-dropdown-menu"></div>
+                    </div>
+                    <a href="collection.html" class="nav-link" data-translate="all_parts">جميع القطع</a>
+                    <a href="about.html" class="nav-link" data-translate="about">عن المتجر</a>
+                    <a href="contact.html" class="nav-link" data-translate="contact">تواصل معنا</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container product-page">
+        <div class="page-breadcrumb" style="justify-content:flex-start; margin-bottom:22px;">
+            <a href="index.html">الرئيسية</a>
+            <span class="sep">/</span>
+            <a href="collection.html">جميع القطع</a>
+            <span class="sep">/</span>
+            <span id="p-crumb">تفاصيل القطعة</span>
+        </div>
+        <div id="loading-spinner" class="text-center" style="padding: 100px;">
+            <i class="fa-solid fa-spinner fa-spin fa-3x text-muted"></i>
+            <p class="mt-2 text-muted" data-translate="loading_msg">جاري التحميل...</p>
+        </div>
+
+        <div id="error-message" class="empty-state" style="display:none; margin: 40px 0;" hidden>
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <h3 data-translate="error_loading_product">حدث خطأ أثناء تحميل تفاصيل القطعة</h3>
+            <p>قد تكون القطعة غير متاحة حالياً أو الرابط غير صحيح.</p>
+            <a href="collection.html" class="btn btn-outline" data-translate="back_to_search">العودة للبحث</a>
+        </div>
+
+        <div id="product-details" style="display:none;">
+            <div class="product-layout">
+                <div class="product-gallery">
+                    <div class="gallery-main" id="gallery-main">
+                        <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="السابق"><i class="fa-solid fa-chevron-right"></i></button>
+                        <img id="p-img" src="" alt="صورة القطعة" onerror="this.onerror=null;this.style.opacity='0.25';this.alt='تعذر تحميل الصورة';">
+                        <button type="button" class="gallery-nav next" id="gallery-next" aria-label="التالي"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button type="button" class="gallery-zoom-btn" id="gallery-zoom" aria-label="تكبير"><i class="fa-solid fa-expand"></i></button>
+                        <span class="gallery-counter" id="p-gallery-counter">1 / 1</span>
+                    </div>
+                    <div class="gallery-thumbs" id="p-thumbs"></div>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-brand-badge" id="p-brand-wrap">
+                        <span id="p-brand-logo"></span>
+                        <span id="p-brand">ماركة السيارة</span>
+                    </div>
+                    <h1 id="p-title">اسم القطعة</h1>
+                    <p class="product-name-en" id="p-name-en"></p>
+                    <div class="product-meta-chips" id="p-meta-chips"></div>
+                    <div class="product-price-large" id="p-price">0.00 ر.س</div>
+                    <p class="product-short-desc" id="p-short-desc"></p>
+
+                    <div class="product-specs" id="p-quick-specs">
+                        <div class="spec-item"><span class="spec-label">رقم OEM</span><span class="spec-value" id="p-oem">-</span></div>
+                        <div class="spec-item"><span class="spec-label">رقم SKU</span><span class="spec-value" id="p-sku">-</span></div>
+                        <div class="spec-item"><span class="spec-label">القسم</span><span class="spec-value" id="p-cat">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الماركة</span><span class="spec-value" id="p-brand-spec">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الجهة</span><span class="spec-value" id="p-side">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الموقع</span><span class="spec-value" id="p-position">-</span></div>
+                        <div class="spec-item"><span class="spec-label">بلد المنشأ</span><span class="spec-value" id="p-origin">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الشركة المصنعة</span><span class="spec-value" id="p-manufacturer">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الوزن</span><span class="spec-value" id="p-weight">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الأبعاد</span><span class="spec-value" id="p-dimensions">-</span></div>
+                        <div class="spec-item"><span class="spec-label">المحرك</span><span class="spec-value" id="p-engine">-</span></div>
+                        <div class="spec-item"><span class="spec-label">ناقل الحركة</span><span class="spec-value" id="p-transmission">-</span></div>
+                        <div class="spec-item"><span class="spec-label">سنوات التوافق</span><span class="spec-value" id="p-years">-</span></div>
+                        <div class="spec-item"><span class="spec-label">معرف المنتج</span><span class="spec-value" id="p-salla-id">-</span></div>
+                        <div class="spec-item"><span class="spec-label">الضمان</span><span class="spec-value text-success" id="p-warranty-brief"><i class="fa-solid fa-shield-check"></i> أصلي مضمون</span></div>
+                    </div>
+
+                    <div class="add-to-cart-widget">
+                        <input type="number" id="p-qty" class="qty-input" value="1" min="1" max="10">
+                        <button class="btn btn-primary btn-add-large" id="btn-add">
+                            <span data-translate="add_to_cart">أضف للسلة</span>
+                        </button>
+                    </div>
+                    <div class="product-action-row">
+                        <button class="action-pill" id="btn-favorite" type="button" title="المفضلة" aria-label="المفضلة" data-translate="wishlist_btn">
+                            <span class="action-pill-icon" aria-hidden="true"></span> <span>المفضلة</span>
+                        </button>
+                        <button class="action-pill" id="btn-compare" type="button" title="المقارنة" aria-label="المقارنة" data-translate="compare_btn">
+                            <span class="action-pill-icon" aria-hidden="true"></span> <span>المقارنة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-extra-sections">
+                <section class="product-section-card" id="section-description">
+                    <h2><i class="fa-solid fa-align-right"></i> وصف القطعة</h2>
+                    <div id="p-description" style="color: var(--color-text-muted); line-height: 1.9;"></div>
+                </section>
+
+                <section class="product-section-card" id="section-specs">
+                    <h2><i class="fa-solid fa-list-check"></i> المواصفات الفنية الكاملة</h2>
+                    <div id="p-tech-specs"></div>
+                </section>
+
+                <section class="product-section-card" id="section-oem">
+                    <h2><i class="fa-solid fa-barcode"></i> أرقام OEM والبدائل</h2>
+                    <div class="oem-list" id="p-oem-list"></div>
+                </section>
+
+                <section class="product-section-card" id="section-fitments">
+                    <h2><i class="fa-solid fa-car"></i> توافقات المركبات</h2>
+                    <p class="fitment-summary" id="p-fitment-summary"></p>
+                    <div class="table-responsive" style="overflow-x:auto;">
+                        <table class="fitment-table">
+                            <thead>
+                                <tr>
+                                    <th>الماركة</th>
+                                    <th>الموديل</th>
+                                    <th>سنة الصنع</th>
+                                    <th>المحرك</th>
+                                    <th>الفئة / ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="p-fitments-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="product-section-card" id="section-meta">
+                    <h2><i class="fa-solid fa-circle-info"></i> بيانات المنتج الإضافية</h2>
+                    <div class="product-specs" id="p-extra-meta" style="margin:0;border:none;padding:0;background:transparent;"></div>
+                </section>
+
+                <section class="product-section-card">
+                    <h2><i class="fa-solid fa-shield-halved"></i> الضمان وسياسة الإرجاع</h2>
+                    <div class="policy-grid">
+                        <div class="policy-box">
+                            <h3><i class="fa-solid fa-certificate"></i> الضمان</h3>
+                            <p id="p-warranty-full">-</p>
+                        </div>
+                        <div class="policy-box">
+                            <h3><i class="fa-solid fa-rotate-left"></i> سياسة الإرجاع</h3>
+                            <p id="p-return-policy">-</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-shell">
+            <div class="footer-brand-block">
+                <a href="index.html" class="logo">
+                    <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">
+                        <strong data-translate="logo_text">قطع الجنوب</strong>
+                        <small>قطع غيار السيارات الصينية</small>
+                    </span>
+                </a>
+                <p class="footer-tag">صور معتمدة · توافق موثّق · توصيل لجميع المناطق</p>
+            </div>
+            <ul class="footer-links-inline">
+                <li><a href="collection.html" data-translate="all_parts">جميع القطع</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                <li><a href="policy.html" data-translate="footer_policy_return">سياسة الاسترجاع</a></li>
+            </ul>
+            <p class="footer-copy" data-translate="copyright">&copy; 2026 قطع الجنوب — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> <span data-translate="cart_title">سلة المشتريات</span></h3>
+            <button class="close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-translate="total">المجموع:</span>
+                <span id="cart-total-price">0.00 ر.س</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()" data-translate="checkout_btn">إتمام الطلب بأمان</button>
+        </div>
+    </div>
+
+    <script>window.SALLA_LIVE = true;</script>
+    <script src="app.js?v=ux135"></script>
+    <script>
+        function setSeoTag(selector, attribute, value) {
+            if (!value) return;
+            const el = document.querySelector(selector);
+            if (el) el.setAttribute(attribute, value);
+        }
+
+        function applyProductSeo(seo) {
+            if (!seo) return;
+            if (seo.title) document.title = seo.title;
+            setSeoTag('meta[name="description"]', 'content', seo.meta_description);
+            setSeoTag('link[rel="canonical"]', 'href', seo.canonical_url);
+            setSeoTag('meta[property="og:title"]', 'content', seo.open_graph?.title || seo.title);
+            setSeoTag('meta[property="og:description"]', 'content', seo.open_graph?.description || seo.meta_description);
+            setSeoTag('meta[property="og:image"]', 'content', seo.open_graph?.image);
+
+            if (seo.structured_data) {
+                document.getElementById('product-jsonld')?.remove();
+                const script = document.createElement('script');
+                script.id = 'product-jsonld';
+                script.type = 'application/ld+json';
+                script.textContent = JSON.stringify(seo.structured_data);
+                document.head.appendChild(script);
+            }
+        }
+
+        let galleryImages = [];
+        let galleryIndex = 0;
+
+        function setMainImage(url, alt) {
+            const img = document.getElementById('p-img');
+            img.style.opacity = '0.4';
+            img.src = url;
+            img.alt = alt || 'صورة القطعة';
+            img.onload = () => { img.style.opacity = '1'; };
+        }
+
+        function updateGalleryUi() {
+            const main = document.getElementById('gallery-main');
+            const counter = document.getElementById('p-gallery-counter');
+            const thumbs = document.getElementById('p-thumbs');
+            if (!galleryImages.length) return;
+            const current = galleryImages[galleryIndex];
+            setMainImage(current.url, current.alt_ar || current.alt || '');
+            if (counter) counter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+            main?.classList.toggle('has-many', galleryImages.length > 1);
+            thumbs?.querySelectorAll('button').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === galleryIndex);
+            });
+        }
+
+        function goGallery(delta) {
+            if (galleryImages.length <= 1) return;
+            galleryIndex = (galleryIndex + delta + galleryImages.length) % galleryImages.length;
+            updateGalleryUi();
+        }
+
+        function renderGallery(product) {
+            galleryImages = Array.isArray(product.images) && product.images.length
+                ? product.images.map(img => ({ url: img.url, alt_ar: img.alt_ar || product.name_ar }))
+                : (product.image_url ? [{ url: product.image_url, alt_ar: product.name_ar }] : []);
+            galleryIndex = 0;
+
+            const thumbs = document.getElementById('p-thumbs');
+            const main = document.getElementById('gallery-main');
+            thumbs.innerHTML = '';
+            if (!galleryImages.length) return;
+
+            galleryImages.forEach((image, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = index === 0 ? 'active' : '';
+                btn.innerHTML = `<img src="${image.url}" alt="${image.alt_ar || product.name_ar}">`;
+                btn.addEventListener('click', () => {
+                    galleryIndex = index;
+                    updateGalleryUi();
+                });
+                thumbs.appendChild(btn);
+            });
+
+            updateGalleryUi();
+
+            document.getElementById('gallery-prev')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goGallery(-1);
+            });
+            document.getElementById('gallery-next')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                goGallery(1);
+            });
+            const openZoom = () => openLightbox(galleryImages, galleryIndex);
+            document.getElementById('gallery-zoom')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openZoom();
+            });
+            main?.addEventListener('click', openZoom);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (!productId) {
+                document.getElementById('loading-spinner').style.display = 'none';
+                const errEl = document.getElementById('error-message');
+                errEl.style.display = 'block';
+                errEl.hidden = false;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/storefront/products/${productId}`);
+                if (!res.ok) throw new Error('Not found');
+                const payload = await res.json();
+                const p = payload.data;
+                if (!p) throw new Error('Product not found');
+                const escapeHtml = window.escapeHtml || ((value) => String(value ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;'));
+
+                fetch(`${API_BASE}/seo-products/${productId}`)
+                    .then(res => res.ok ? res.json() : null)
+                    .then(payload => applyProductSeo(payload?.data))
+                    .catch(() => {});
+
+                let currentProductData = p;
+                cacheProductSnapshot(p);
+
+                const setText = (id, value, fallback = '-') => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const text = (value === null || value === undefined || String(value).trim() === '') ? fallback : String(value);
+                    el.innerText = text;
+                    const row = el.closest('.spec-item');
+                    if (row) row.classList.toggle('is-empty', text === fallback || text === '-');
+                };
+
+                window.renderCurrentPageProducts = () => {
+                    if (!currentProductData) return;
+                    const cp = currentProductData;
+                    const brandLabel = cp.brand
+                        ? (cp.brand.name_ar || cp.brand.name_en || getTranslation('default_brand'))
+                        : getTranslation('default_brand');
+                    document.getElementById('p-title').innerText = cp.name_ar || getLocalizedName(cp, 'name');
+                    document.getElementById('p-brand').innerText = brandLabel;
+                    const priceVal = cp.price_amount || cp.price;
+                    document.getElementById('p-price').innerText = priceVal
+                        ? `${parseFloat(priceVal).toFixed(2)} ${getTranslation('currency_sar')}`
+                        : getTranslation('price_on_request');
+                    setText('p-oem', cp.oem_number);
+                    setText('p-cat', cp.category ? (cp.category.name_ar || cp.category.name_en) : null);
+                    setText('p-brand-spec', brandLabel);
+                };
+
+                window.renderCurrentPageProducts();
+                const crumb = document.getElementById('p-crumb');
+                if (crumb) crumb.innerText = p.name_ar || 'تفاصيل القطعة';
+                document.title = `${p.name_ar || 'تفاصيل القطعة'} | قطع الجنوب`;
+                renderGallery(p);
+
+                const brandSlug = p.brand?.slug || '';
+                const brandLogoEl = document.getElementById('p-brand-logo');
+                if (brandLogoEl && typeof brandLogoMarkup === 'function') {
+                    brandLogoEl.innerHTML = brandLogoMarkup(brandSlug, { sizeClass: 'is-card' });
+                }
+
+                document.getElementById('p-name-en').innerText = p.name_en || '';
+                document.getElementById('p-name-en').style.display = p.name_en ? 'block' : 'none';
+                document.getElementById('p-short-desc').innerText = p.short_description_ar || p.short_description_en || '';
+
+                setText('p-sku', p.sku || p.oem_number);
+                setText('p-side', p.side);
+                setText('p-position', p.position);
+                setText('p-origin', p.country_of_origin || p.origin || 'الصين');
+                setText('p-manufacturer', p.manufacturer
+                    ? (p.manufacturer.name_ar || p.manufacturer.name_en)
+                    : (p.brand?.name_ar || p.brand?.name_en));
+                setText('p-weight', p.weight);
+                setText('p-dimensions', p.dimensions);
+                setText('p-engine', p.engine);
+                setText('p-transmission', p.transmission);
+                setText('p-salla-id', p.salla_product_id || p.id);
+                const years = Array.isArray(p.compatible_years) && p.compatible_years.length
+                    ? (p.compatible_years.length > 1
+                        ? `${p.compatible_years[0]} - ${p.compatible_years[p.compatible_years.length - 1]}`
+                        : String(p.compatible_years[0]))
+                    : null;
+                setText('p-years', years);
+
+                const chips = document.getElementById('p-meta-chips');
+                const partTypeLabel = p.part_type === 'oem' ? 'أصلي (OEM)' : 'تجاري';
+                const stockLabel = p.in_stock === false ? getTranslation('out_of_stock') : getTranslation('in_stock');
+                const stockClass = p.in_stock === false ? 'out-stock' : 'in-stock';
+                chips.innerHTML = `
+                    <span class="meta-chip">${partTypeLabel}</span>
+                    <span class="meta-chip ${stockClass}">${stockLabel}</span>
+                    ${p.category ? `<span class="meta-chip">${p.category.name_ar || p.category.name_en}</span>` : ''}
+                    ${p.side ? `<span class="meta-chip">${p.side}</span>` : ''}
+                    ${p.position ? `<span class="meta-chip">${p.position}</span>` : ''}
+                    ${p.can_checkout && window.SALLA_LIVE
+                        ? '<span class="meta-chip">جاهز للدفع عبر سلة</span>'
+                        : '<span class="meta-chip">الطلب عبر واتساب متاح الآن</span>'}
+                `;
+
+                const warrantyText = p.warranty_text || getTranslation('warranty_value') || 'ضمان المتجر حسب سياسة الاسترجاع';
+                document.getElementById('p-warranty-brief').innerHTML = `<i class="fa-solid fa-shield-check"></i> ${warrantyText}`;
+                document.getElementById('p-warranty-full').innerText = warrantyText;
+                document.getElementById('p-return-policy').innerText = p.return_policy
+                    || 'يمكن طلب الإرجاع خلال المدة المعتمدة بعد الاستلام بشرط سلامة القطعة وتغليفها، مع إحضار رقم الطلب ورقم الهيكل عند الحاجة.';
+
+                const description = p.description || p.description_html || '';
+                document.getElementById('p-description').innerHTML = description
+                    ? description.replace(/\n/g, '<br>')
+                    : '<span class="text-muted">لا يوجد وصف تفصيلي حالياً.</span>';
+
+                const specsEl = document.getElementById('p-tech-specs');
+                if (Array.isArray(p.specs) && p.specs.length) {
+                    specsEl.innerHTML = `<div class="product-specs" style="margin:0;border:none;padding:0;">${p.specs.map(spec => `
+                        <div class="spec-item">
+                            <span class="spec-label">${escapeHtml(spec.label || spec.key || '-')}</span>
+                            <span class="spec-value">${escapeHtml(spec.value || '-')}${spec.unit ? ' ' + escapeHtml(spec.unit) : ''}</span>
+                        </div>
+                    `).join('')}</div>`;
+                } else {
+                    document.getElementById('section-specs').style.display = 'none';
+                }
+
+                const oemList = document.getElementById('p-oem-list');
+                if (Array.isArray(p.oem_numbers) && p.oem_numbers.length) {
+                    oemList.innerHTML = p.oem_numbers.map(oem => {
+                        const number = typeof oem === 'string' ? oem : (oem?.number || oem?.oem_number || '');
+                        const relRaw = typeof oem === 'string' ? 'primary' : (oem?.relation_type || 'alternate');
+                        const rel = relRaw === 'primary' ? 'أساسي' : (relRaw || 'بديل');
+                        const status = (!oem || typeof oem === 'string') ? '' : (oem.verification_status ? ` · ${oem.verification_status}` : '');
+                        return `<span class="oem-pill">${escapeHtml(number)} · ${escapeHtml(rel)}${escapeHtml(status)}</span>`;
+                    }).join('');
+                } else if (p.oem_number) {
+                    oemList.innerHTML = `<span class="oem-pill">${escapeHtml(p.oem_number)} · أساسي</span>`;
+                } else {
+                    document.getElementById('section-oem').style.display = 'none';
+                }
+
+                const fitmentBody = document.getElementById('p-fitments-body');
+                const fitmentSummary = document.getElementById('p-fitment-summary');
+                if (Array.isArray(p.fitments) && p.fitments.length) {
+                    if (fitmentSummary) {
+                        const models = [...new Set(p.fitments.map(f => f.model || f.model_name_ar).filter(Boolean))];
+                        fitmentSummary.textContent = `${p.fitments.length} توافق مسجّل` +
+                            (models.length ? ` · الموديلات: ${models.slice(0, 8).join('، ')}` : '') +
+                            (years ? ` · السنوات: ${years}` : '');
+                    }
+                    fitmentBody.innerHTML = p.fitments.map(f => `
+                        <tr>
+                            <td>${escapeHtml(f.brand || f.brand_name_ar || '-')}</td>
+                            <td>${escapeHtml(f.model || f.model_name_ar || '-')}</td>
+                            <td>${escapeHtml(f.year || '-')}</td>
+                            <td>${escapeHtml(f.engine || f.engine_code || '-')}</td>
+                            <td>${escapeHtml(f.trim || f.notes || '-')}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    if (fitmentSummary) fitmentSummary.textContent = '';
+                    fitmentBody.innerHTML = `<tr><td colspan="5" class="text-muted">لا توجد توافقات مسجّلة لهذه القطعة.</td></tr>`;
+                }
+
+                const extraMeta = document.getElementById('p-extra-meta');
+                if (extraMeta) {
+                    const extraRows = [
+                        ['معرّف المنتج الداخلي', p.id],
+                        ['Slug', p.slug],
+                        ['معرف سلة', p.salla_product_id],
+                        ['رقم المصنّع', p.manufacturer_number],
+                        ['حالة المنتج', p.status || 'published'],
+                        ['تاريخ النشر', p.published_at],
+                        ['آخر تحديث للبيانات', p.last_data_update_at],
+                        ['عدد الصور', p.image_count || (p.images || []).length],
+                        ['الوصف المختصر (EN)', p.short_description_en],
+                    ].filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '');
+                    extraMeta.innerHTML = extraRows.map(([k, v]) => `
+                        <div class="spec-item">
+                            <span class="spec-label">${escapeHtml(String(k))}</span>
+                            <span class="spec-value">${escapeHtml(String(v))}</span>
+                        </div>
+                    `).join('');
+                    if (!extraRows.length) document.getElementById('section-meta').style.display = 'none';
+                }
+
+                const addButton = document.getElementById('btn-add');
+                const favoriteButton = document.getElementById('btn-favorite');
+                const compareButton = document.getElementById('btn-compare');
+
+                favoriteButton.dataset.favoriteProduct = p.id;
+                compareButton.dataset.compareProduct = p.id;
+                if (typeof uiIcon === 'function') {
+                    const favIcon = favoriteButton.querySelector('.action-pill-icon');
+                    const cmpIcon = compareButton.querySelector('.action-pill-icon');
+                    if (favIcon) favIcon.innerHTML = uiIcon('heartOutline');
+                    if (cmpIcon) cmpIcon.innerHTML = uiIcon('compare');
+                }
+                favoriteButton.addEventListener('click', () => toggleFavorite(p.id, p));
+                compareButton.addEventListener('click', () => toggleComparison(p.id, p));
+
+                if (!p.can_checkout || !window.SALLA_LIVE) {
+                    addButton.innerHTML = (typeof uiIcon === 'function' ? uiIcon('cartPlus') : '') + ' <span>أضف للطلب</span>';
+                } else {
+                    addButton.innerHTML = (typeof uiIcon === 'function' ? uiIcon('cartPlus') : '') + ' <span data-translate="add_to_cart">أضف للسلة</span>';
+                }
+
+                // Add to cart / inquiry list
+                addButton.addEventListener('click', () => {
+                    const qty = parseInt(document.getElementById('p-qty').value, 10) || 1;
+                    addToCart(p, qty);
+                });
+
+                document.getElementById('loading-spinner').style.display = 'none';
+                document.getElementById('product-details').style.display = 'block';
+                const errEl = document.getElementById('error-message');
+                errEl.style.display = 'none';
+                errEl.hidden = true;
+                refreshInteractionButtons();
+            } catch (err) {
+                console.error('API Error:', err);
+                document.getElementById('loading-spinner').style.display = 'none';
+                const errEl = document.getElementById('error-message');
+                errEl.style.display = 'block';
+                errEl.hidden = false;
+            }
+        });
+    </script>
+</body>
+</html>

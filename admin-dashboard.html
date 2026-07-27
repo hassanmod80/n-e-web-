@@ -1,0 +1,1281 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة المنتجات | قطع الجنوب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #11141a;
+        }
+        .auth-screen {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+        .auth-card {
+            width: min(430px, 100%);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+        }
+        .auth-card h1 {
+            font-size: 1.6rem;
+        }
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background: #171b22;
+            border-left: 1px solid var(--color-border);
+            padding: 24px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 34px;
+        }
+        .admin-logo i {
+            color: var(--color-primary);
+        }
+        .admin-menu {
+            display: grid;
+            gap: 8px;
+        }
+        .admin-menu button,
+        .admin-menu a {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            border-radius: 8px;
+            color: var(--color-text-muted);
+            background: transparent;
+            text-align: right;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .admin-menu button.active,
+        .admin-menu button:hover,
+        .admin-menu a:hover {
+            color: #fff;
+            background: rgba(255, 87, 34, 0.14);
+        }
+        .admin-main {
+            padding: 30px;
+            min-width: 0;
+        }
+        .admin-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+        .admin-title h1 {
+            font-size: 1.9rem;
+            margin-bottom: 6px;
+        }
+        .admin-title p {
+            color: var(--color-text-muted);
+        }
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .stat-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 18px;
+            min-height: 126px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .stat-card header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--color-text-muted);
+            font-weight: 700;
+        }
+        .stat-card header i {
+            color: var(--color-primary);
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+        .stat-card .sub {
+            color: var(--color-text-muted);
+            font-size: 0.92rem;
+        }
+        .progress-track {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--color-success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .panel {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .panel-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .filters {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            height: 38px;
+            padding: 0 14px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+            color: var(--color-text-muted);
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            color: #fff;
+            border-color: rgba(255,87,34,0.5);
+            background: rgba(255,87,34,0.12);
+        }
+        .search-field {
+            width: min(360px, 100%);
+            background: #11141a;
+            color: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 11px 14px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1060px;
+        }
+        .admin-table th,
+        .admin-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: right;
+            vertical-align: middle;
+        }
+        .admin-table th {
+            color: var(--color-text-muted);
+            font-weight: 700;
+            background: rgba(255,255,255,0.02);
+        }
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 270px;
+        }
+        .product-thumb {
+            width: 58px;
+            height: 58px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            background: #0f1115;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            flex: 0 0 auto;
+        }
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+        }
+        .product-thumb i {
+            color: var(--color-text-muted);
+        }
+        .product-name {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .muted {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .badge.ok {
+            background: rgba(0,230,118,0.12);
+            color: var(--color-success);
+        }
+        .badge.warn {
+            background: rgba(255,193,7,0.12);
+            color: var(--color-warning);
+        }
+        .badge.bad {
+            background: rgba(255,61,0,0.12);
+            color: var(--color-error);
+        }
+        .badge.info {
+            background: rgba(0,176,255,0.12);
+            color: var(--color-secondary);
+        }
+        .row-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border: 1px solid var(--color-border);
+            display: inline-grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .icon-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1300;
+            display: none;
+        }
+        .drawer-backdrop.open {
+            display: block;
+        }
+        .admin-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(560px, 100%);
+            height: 100vh;
+            background: #171b22;
+            border-right: 1px solid var(--color-border);
+            z-index: 1310;
+            transform: translateX(-100%);
+            transition: transform 0.24s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-drawer.open {
+            transform: translateX(0);
+        }
+        .drawer-head {
+            padding: 20px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .drawer-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: grid;
+            gap: 18px;
+        }
+        .form-grid {
+            display: grid;
+            gap: 12px;
+        }
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .management-panel {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 16px;
+            min-width: 0;
+        }
+        .management-panel h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .inline-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .admin-table.compact {
+            min-width: 680px;
+            margin-top: 14px;
+        }
+        .admin-table.compact th,
+        .admin-table.compact td {
+            padding: 10px 12px;
+        }
+        .field label {
+            display: block;
+            color: var(--color-text-muted);
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            background: #0f1115;
+            color: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .req-list {
+            display: grid;
+            gap: 8px;
+        }
+        .req-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+        }
+        .image-review-item {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr);
+            gap: 12px;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+        }
+        .image-review-thumb {
+            width: 104px;
+            aspect-ratio: 1;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .image-review-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .image-review-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+        .image-review-file {
+            overflow-wrap: anywhere;
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+        }
+        .image-review-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .empty-state {
+            padding: 40px 16px;
+            text-align: center;
+            color: var(--color-text-muted);
+        }
+        .toast-lite {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 1500;
+            background: #171b22;
+            color: #fff;
+            border: 1px solid var(--color-border);
+            border-right: 4px solid var(--color-primary);
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+        }
+        .toast-lite.show {
+            display: block;
+        }
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,17,21,0.72);
+            z-index: 1400;
+        }
+        .loading-overlay.open {
+            display: flex;
+        }
+        @media (max-width: 980px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                position: static;
+                height: auto;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 620px) {
+            .admin-main {
+                padding: 18px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-topbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .admin-actions .btn {
+                width: 100%;
+            }
+            .inline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading" class="loading-overlay">
+        <i class="fa-solid fa-circle-notch fa-spin fa-3x text-primary"></i>
+    </div>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <i class="fa-solid fa-car-side"></i>
+                <span>قطع الجنوب</span>
+            </div>
+            <nav class="admin-menu">
+                <button id="nav-dashboard" class="active" type="button" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-chart-line"></i>
+                    لوحة القيادة
+                </button>
+                <button id="nav-products" type="button" onclick="switchTab('products')">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    المنتجات والصور
+                </button>
+                <button id="nav-catalog" type="button" onclick="switchTab('catalog')">
+                    <i class="fa-solid fa-sitemap"></i>
+                    الكتالوج
+                </button>
+                <button id="nav-fitment" type="button" onclick="switchTab('fitment')">
+                    <i class="fa-solid fa-link"></i>
+                    OEM والتوافق
+                </button>
+                <button id="nav-content" type="button" onclick="switchTab('content')">
+                    <i class="fa-solid fa-file-lines"></i>
+                    المحتوى وSEO
+                </button>
+                <button id="nav-commerce" type="button" onclick="switchTab('commerce')">
+                    <i class="fa-solid fa-receipt"></i>
+                    العملاء والطلبات
+                </button>
+                <button id="nav-users" type="button" onclick="switchTab('users')">
+                    <i class="fa-solid fa-users-gear"></i>
+                    المستخدمون
+                </button>
+                <button id="nav-imports" type="button" onclick="switchTab('imports')">
+                    <i class="fa-solid fa-file-import"></i>
+                    الاستيراد
+                </button>
+                <button id="nav-sources" type="button" onclick="switchTab('sources')">
+                    <i class="fa-solid fa-database"></i>
+                    مصادر البيانات
+                </button>
+                <a href="index.html">
+                    <i class="fa-solid fa-store"></i>
+                    المتجر
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <section id="tab-dashboard">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>لوحة إدارة جاهزية المنتجات</h1>
+                        <p>لا يظهر أي منتج للعميل إلا بعد اكتمال الصور والبيانات الأساسية.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-outline" type="button" onclick="adminLogout()">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            خروج
+                        </button>
+                        <button class="btn btn-primary" type="button" onclick="refreshAll()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <header><span>إجمالي المنتجات</span><i class="fa-solid fa-box"></i></header>
+                        <div>
+                            <div class="value" id="stat-products">0</div>
+                            <div class="sub">كل المنتجات داخل الكتالوج</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>منتجات بصور صالحة</span><i class="fa-solid fa-image"></i></header>
+                        <div>
+                            <div class="value" id="stat-products-with-images">0</div>
+                            <div class="sub">صور معتمدة ومحسنة</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>ينقصها صور</span><i class="fa-solid fa-triangle-exclamation"></i></header>
+                        <div>
+                            <div class="value" id="stat-products-missing-images">0</div>
+                            <div class="sub">لا تنشر ولا تزامن</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>اكتمال الصور</span><i class="fa-solid fa-gauge-high"></i></header>
+                        <div>
+                            <div class="value"><span id="stat-image-completion">0</span>%</div>
+                            <div class="progress-track"><div id="image-completion-bar" class="progress-fill"></div></div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>صور AI للمراجعة</span><i class="fa-solid fa-wand-magic-sparkles"></i></header>
+                        <div>
+                            <div class="value" id="stat-ai-images-pending">0</div>
+                            <div class="sub">بلا علامة مائية ولا تنشر قبل مطابقة OEM</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <header><span>السيارات</span><i class="fa-solid fa-car"></i></header>
+                        <div>
+                            <div class="value" id="stat-vehicles">0</div>
+                            <div class="sub">سيارات السوق السعودي</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>الماركات</span><i class="fa-solid fa-shield"></i></header>
+                        <div>
+                            <div class="value" id="stat-brands">0</div>
+                            <div class="sub">ماركات صينية مدعومة</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>بدون توافق</span><i class="fa-solid fa-link-slash"></i></header>
+                        <div>
+                            <div class="value" id="stat-missing-fitment">0</div>
+                            <div class="sub">تحتاج ربط بسيارة</div>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>بدون SEO</span><i class="fa-solid fa-magnifying-glass-chart"></i></header>
+                        <div>
+                            <div class="value" id="stat-missing-seo">0</div>
+                            <div class="sub">تحتاج تجهيز للبحث</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="tab-products" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>المنتجات والصور</h1>
+                        <p>أضف الصور واعرف سبب منع النشر مباشرة.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-outline" type="button" onclick="openCreateProduct()">
+                            <i class="fa-solid fa-plus"></i>
+                            منتج جديد
+                        </button>
+                        <button class="btn btn-primary" type="button" onclick="loadProducts()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="filters">
+                            <button id="filter-all" class="filter-btn active" type="button" onclick="setProductFilter('all')">الكل</button>
+                            <button id="filter-missing_images" class="filter-btn" type="button" onclick="setProductFilter('missing_images')">ينقصها صور</button>
+                            <button id="filter-pending_review" class="filter-btn" type="button" onclick="setProductFilter('pending_review')">قيد المراجعة</button>
+                            <button id="filter-published" class="filter-btn" type="button" onclick="setProductFilter('published')">منشورة</button>
+                        </div>
+                        <input id="product-search" class="search-field" type="search" placeholder="بحث بالاسم أو OEM" oninput="queueProductSearch()">
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>المنتج</th>
+                                    <th>OEM</th>
+                                    <th>الصور</th>
+                                    <th>الحالة</th>
+                                    <th>المتطلبات</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <tr><td colspan="6" class="empty-state">جاري تحميل المنتجات...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-catalog" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>إدارة الكتالوج</h1>
+                        <p>الماركات والموديلات والسيارات الصينية في السوق السعودي من 2018.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadCatalog()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>الماركات</h2>
+                        <form class="form-grid" onsubmit="saveBrand(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>الاسم العربي</label>
+                                    <input name="name_ar" required>
+                                </div>
+                                <div class="field">
+                                    <label>الاسم الإنجليزي</label>
+                                    <input name="name_en" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>الماركة</th><th>الموديلات</th><th>الحالة</th></tr></thead>
+                                <tbody id="brands-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>الموديلات</h2>
+                        <form class="form-grid" onsubmit="saveCarModel(event)">
+                            <div class="field">
+                                <label>الماركة</label>
+                                <select id="model-brand-select" name="brand_id" required></select>
+                            </div>
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>الاسم العربي</label>
+                                    <input name="name_ar" required>
+                                </div>
+                                <div class="field">
+                                    <label>الاسم الإنجليزي</label>
+                                    <input name="name_en" required>
+                                </div>
+                            </div>
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>بداية السنة</label>
+                                    <input name="year_start" type="number" min="2018" max="2027">
+                                </div>
+                                <div class="field">
+                                    <label>الحالة</label>
+                                    <select name="saudi_market_status">
+                                        <option value="approved">معتمد</option>
+                                        <option value="pending_review">قيد المراجعة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>الموديل</th><th>الماركة</th><th>السنة</th></tr></thead>
+                                <tbody id="models-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>التصنيفات</h2>
+                        <form class="form-grid" onsubmit="saveCategory(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>الاسم العربي</label>
+                                    <input name="name_ar" required>
+                                </div>
+                                <div class="field">
+                                    <label>الاسم الإنجليزي</label>
+                                    <input name="name_en" required>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>التصنيف</th><th>المنتجات</th></tr></thead>
+                                <tbody id="categories-tbody"><tr><td colspan="2" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>السيارات</h2>
+                        <form class="form-grid" onsubmit="saveVehicle(event)">
+                            <div class="field">
+                                <label>الموديل</label>
+                                <select id="vehicle-model-select" name="car_model_id" required></select>
+                            </div>
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>سنة الموديل</label>
+                                    <input name="year" type="number" min="2018" max="2027" required>
+                                </div>
+                                <div class="field">
+                                    <label>الفئة</label>
+                                    <input name="trim">
+                                </div>
+                            </div>
+                            <input type="hidden" name="market" value="saudi_arabia">
+                            <input type="hidden" name="saudi_market_status" value="approved">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>السيارة</th><th>السنة</th><th>التوافق</th></tr></thead>
+                                <tbody id="vehicles-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-fitment" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>OEM والتوافق</h1>
+                        <p>ربط المنتجات بأرقام OEM والسيارات قبل النشر.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadFitment()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>أرقام OEM</h2>
+                        <form class="form-grid" onsubmit="saveOemNumber(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>رقم OEM</label>
+                                    <input name="number" required>
+                                </div>
+                                <div class="field">
+                                    <label>المالك أو الماركة</label>
+                                    <input name="brand_owner">
+                                </div>
+                            </div>
+                            <input type="hidden" name="verification_status" value="verified">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>OEM</th><th>الربط</th><th>الحالة</th></tr></thead>
+                                <tbody id="oem-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>ربط OEM بمنتج</h2>
+                        <form class="form-grid" onsubmit="saveProductOem(event)">
+                            <div class="field">
+                                <label>المنتج</label>
+                                <select id="product-oem-product-select" name="product_id" required></select>
+                            </div>
+                            <div class="field">
+                                <label>OEM</label>
+                                <select id="product-oem-select" name="oem_number_id" required></select>
+                            </div>
+                            <input type="hidden" name="relation_type" value="primary">
+                            <input type="hidden" name="confidence_score" value="100">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-link"></i> ربط</button>
+                        </form>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>ربط المنتج بالسيارة</h2>
+                        <form class="form-grid" onsubmit="saveFitment(event)">
+                            <div class="field">
+                                <label>المنتج</label>
+                                <select id="fitment-product-select" name="part_id" required></select>
+                            </div>
+                            <div class="field">
+                                <label>السيارة</label>
+                                <select id="fitment-vehicle-select" name="vehicle_id" required></select>
+                            </div>
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>OEM</label>
+                                    <select id="fitment-oem-select" name="oem_number_id"></select>
+                                </div>
+                                <div class="field">
+                                    <label>الموضع</label>
+                                    <input name="fitment_position" placeholder="engine">
+                                </div>
+                            </div>
+                            <input type="hidden" name="review_status" value="approved">
+                            <input type="hidden" name="confidence_score" value="100">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-check"></i> اعتماد</button>
+                        </form>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>التوافقات المعتمدة</h2>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>المنتج</th><th>السيارة</th><th>OEM</th></tr></thead>
+                                <tbody id="fitments-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-content" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>المحتوى وSEO</h1>
+                        <p>إدارة المقالات وصفحات SEO وربط بيانات البحث بالمنتجات.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadContent()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>تصنيفات المقالات</h2>
+                        <form class="form-grid" onsubmit="saveArticleCategory(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>الاسم العربي</label>
+                                    <input name="name_ar" required>
+                                </div>
+                                <div class="field">
+                                    <label>الاسم الإنجليزي</label>
+                                    <input name="name_en">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> إضافة</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>التصنيف</th><th>المقالات</th></tr></thead>
+                                <tbody id="article-categories-tbody"><tr><td colspan="2" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>المقالات</h2>
+                        <form class="form-grid" onsubmit="saveArticle(event)">
+                            <div class="field">
+                                <label>التصنيف</label>
+                                <select id="article-category-select" name="article_category_id"></select>
+                            </div>
+                            <div class="field">
+                                <label>العنوان العربي</label>
+                                <input name="title_ar" required>
+                            </div>
+                            <div class="field">
+                                <label>المحتوى</label>
+                                <textarea name="body_ar"></textarea>
+                            </div>
+                            <input type="hidden" name="status" value="draft">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> حفظ</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>المقال</th><th>الحالة</th></tr></thead>
+                                <tbody id="articles-tbody"><tr><td colspan="2" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>صفحات SEO</h2>
+                        <form class="form-grid" onsubmit="saveSeoPage(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>النوع</label>
+                                    <input name="type" value="programmatic" required>
+                                </div>
+                                <div class="field">
+                                    <label>الحالة</label>
+                                    <select name="status">
+                                        <option value="draft">مسودة</option>
+                                        <option value="published">منشورة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label>العنوان</label>
+                                <input name="title_ar" required>
+                            </div>
+                            <div class="field">
+                                <label>المقدمة</label>
+                                <textarea name="intro_ar"></textarea>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> حفظ</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>الصفحة</th><th>النوع</th><th>الحالة</th></tr></thead>
+                                <tbody id="seo-pages-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>SEO المنتج</h2>
+                        <form class="form-grid" onsubmit="saveProductSeo(event)">
+                            <div class="field">
+                                <label>المنتج</label>
+                                <select id="product-seo-product-select" name="product_id" required></select>
+                            </div>
+                            <div class="field">
+                                <label>عنوان Meta</label>
+                                <input name="meta_title_ar" required>
+                            </div>
+                            <div class="field">
+                                <label>وصف Meta</label>
+                                <textarea name="meta_description_ar" required></textarea>
+                            </div>
+                            <input type="hidden" name="is_indexable" value="1">
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass-chart"></i> حفظ</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-commerce" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>العملاء والطلبات</h1>
+                        <p>عرض بيانات العملاء والطلبات مع تقرير تشغيل سريع.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadCommerce()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <header><span>العملاء</span><i class="fa-solid fa-user"></i></header>
+                        <div><div class="value" id="report-customers">0</div><div class="sub">مسجلون محليًا أو عبر سلة</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>الطلبات</span><i class="fa-solid fa-receipt"></i></header>
+                        <div><div class="value" id="report-orders">0</div><div class="sub">طلبات متزامنة</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>أخطاء الاستيراد</span><i class="fa-solid fa-file-circle-exclamation"></i></header>
+                        <div><div class="value" id="report-import-errors">0</div><div class="sub">صفوف فشلت</div></div>
+                    </article>
+                    <article class="stat-card">
+                        <header><span>أخطاء سلة</span><i class="fa-solid fa-plug-circle-xmark"></i></header>
+                        <div><div class="value" id="report-salla-errors">0</div><div class="sub">مزامنة تحتاج مراجعة</div></div>
+                    </article>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>العملاء</h2>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>العميل</th><th>الهاتف</th><th>الطلبات</th></tr></thead>
+                                <tbody id="customers-tbody"><tr><td colspan="3" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="management-panel">
+                        <h2>الطلبات</h2>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>الطلب</th><th>العميل</th><th>الحالة</th><th>الإجمالي</th></tr></thead>
+                                <tbody id="orders-tbody"><tr><td colspan="4" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-users" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>المستخدمون والصلاحيات</h1>
+                        <p>إدارة حسابات الفريق والأدوار الإدارية.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadUsers()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>الأدوار</h2>
+                        <form class="form-grid" onsubmit="saveRole(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>اسم الدور</label>
+                                    <input name="name" required>
+                                </div>
+                                <div class="field">
+                                    <label>العنوان</label>
+                                    <input name="label">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label>الصلاحيات</label>
+                                <select id="role-permissions-select" name="permission_ids" multiple></select>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> حفظ</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>الدور</th><th>المستخدمون</th></tr></thead>
+                                <tbody id="roles-tbody"><tr><td colspan="2" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>المستخدمون</h2>
+                        <form class="form-grid" onsubmit="saveUser(event)">
+                            <div class="inline-grid">
+                                <div class="field">
+                                    <label>الاسم</label>
+                                    <input name="name" required>
+                                </div>
+                                <div class="field">
+                                    <label>البريد</label>
+                                    <input name="email" type="email" required>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label>كلمة المرور</label>
+                                <input name="password" type="password" minlength="8" required>
+                            </div>
+                            <div class="field">
+                                <label>الأدوار</label>
+                                <select id="user-roles-select" name="role_ids" multiple></select>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> حفظ</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>المستخدم</th><th>الأدوار</th></tr></thead>
+                                <tbody id="users-tbody"><tr><td colspan="2" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-imports" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>الاستيراد</h1>
+                        <p>استيراد منتجات من CSV أو JSON أو XML أو Excel أو API مع تسجيل الأخطاء ومنع التكرار.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadImports()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+                    <div class="management-panel">
+                        <h2>تشغيل استيراد</h2>
+                        <form class="form-grid" onsubmit="runImport(event)">
+                            <div class="field">
+                                <label>مسار الملف أو رابط API</label>
+                                <input name="source" placeholder="D:\imports\products.csv" required>
+                            </div>
+                            <div class="field">
+                                <label>النوع</label>
+                                <select name="type" required>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                    <option value="xml">XML</option>
+                                    <option value="xlsx">Excel XLSX</option>
+                                    <option value="api">API</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-file-import"></i> تشغيل</button>
+                        </form>
+                    </div>
+
+                    <div class="management-panel">
+                        <h2>آخر عمليات الاستيراد</h2>
+                        <div class="table-wrap">
+                            <table class="admin-table compact">
+                                <thead><tr><th>#</th><th>النوع</th><th>الحالة</th><th>نجاح</th><th>فشل</th></tr></thead>
+                                <tbody id="imports-tbody"><tr><td colspan="5" class="empty-state">جاري التحميل...</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-sources" style="display:none">
+                <div class="admin-topbar">
+                    <div class="admin-title">
+                        <h1>مصادر البيانات</h1>
+                        <p>مصادر المنتجات والصور والتوافق.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" type="button" onclick="loadSources()">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>المصدر</th>
+                                    <th>الحالة</th>
+                                    <th>المنتجات</th>
+                                    <th>آخر مزامنة</th>
+                                    <th>نسبة النجاح</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sources-tbody">
+                                <tr><td colspan="5" class="empty-state">جاري تحميل المصادر...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+    <aside id="admin-drawer" class="admin-drawer">
+        <div class="drawer-head">
+            <div>
+                <h2 id="drawer-title">تفاصيل المنتج</h2>
+                <p id="drawer-subtitle" class="muted"></p>
+            </div>
+            <button class="icon-btn" type="button" onclick="closeDrawer()" title="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <div id="toast-lite" class="toast-lite"></div>
+
+    <script src="app.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

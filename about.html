@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>من نحن | قطع الجنوب</title>
+    <meta name="description" content="تعرف على متجر قطع الجنوب المتخصص في قطع غيار السيارات الصينية في السعودية.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=ux135">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">
+                    <strong data-translate="logo_text">قطع الجنوب</strong>
+                    <small>قطع غيار موثوقة</small>
+                </span>
+            </a>
+            <div class="global-search-container">
+                <div class="global-search-input" style="position: relative;">
+                    <input type="text" id="global-search-input" placeholder="ابحث برقم القطعة (OEM)، الاسم، أو رقم الهيكل (VIN)..." data-translate-placeholder="search_placeholder" autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div id="global-search-loading" class="global-search-loading" hidden>
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري البحث...
+                    </div>
+                    <div id="global-search-vin-notice" class="global-search-vin-notice" hidden>
+                        <i class="fa-solid fa-car"></i> <span id="vin-vehicle-name"></span>
+                    </div>
+                    <div id="global-search-list"></div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon cart-trigger" type="button" aria-label="السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge cart-badge" style="display:none">0</span>
+                </button>
+                <button class="mobile-menu-btn" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="القائمة الرئيسية">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" data-translate="home">الرئيسية</a>
+                    <div class="dropdown">
+                        <a href="#" class="nav-link"><span data-translate="brands">الماركات</span> <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="brands-dropdown-menu"></div>
+                    </div>
+                    <a href="collection.html" class="nav-link" data-translate="all_parts">جميع القطع</a>
+                    <a href="about.html" class="nav-link active" data-translate="about">عن المتجر</a>
+                    <a href="contact.html" class="nav-link" data-translate="contact">تواصل معنا</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="content-page">
+        <div class="content-page-header">
+            <div class="page-breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span class="sep">/</span>
+                <span>من نحن</span>
+            </div>
+            <h1 data-translate="about_title">من نحن</h1>
+            <p data-translate="about_desc1">نحن منصة "قطع الجنوب" المتخصصة في توفير قطع الغيار لجميع السيارات الصينية في المملكة العربية السعودية.</p>
+        </div>
+
+        <section class="content-panel">
+            <h2><i class="fa-solid fa-bullseye"></i> رسالتنا</h2>
+            <p data-translate="about_desc2">نهدف إلى توفير تجربة تسوق سهلة ومضمونة 100٪ مع خيارات شحن سريعة لجميع المناطق.</p>
+        </section>
+
+        <section class="content-panel">
+            <h2><i class="fa-solid fa-gem"></i> لماذا قطع الجنوب؟</h2>
+            <div class="about-points">
+                <div class="about-point">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <strong>مطابقة مضمونة</strong>
+                    <span>نفحص التوافق برقم الهيكل والماركة قبل التأكيد.</span>
+                </div>
+                <div class="about-point">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <strong>شحن سريع</strong>
+                    <span>توصيل لجميع مناطق المملكة بخيارات آمنة وواضحة.</span>
+                </div>
+                <div class="about-point">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <strong>دعم فوري</strong>
+                    <span>فريق متخصص جاهز عبر واتساب لمساعدتك في اختيار القطعة.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-panel" style="text-align:center;">
+            <h2 style="justify-content:center;"><i class="fa-solid fa-comments"></i> تواصل معنا</h2>
+            <p style="margin-bottom:18px;">هل تبحث عن قطعة معينة؟ أرسل لنا رقم الهيكل أو صورة القطعة وسنساعدك فوراً.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <a class="btn btn-primary" href="contact.html">صفحة التواصل</a>
+                <a class="btn btn-outline" href="https://wa.me/966503156460" target="_blank" rel="noopener">واتساب مباشر</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-shell">
+            <div class="footer-brand-block">
+                <a href="index.html" class="logo">
+                    <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">
+                        <strong data-translate="logo_text">قطع الجنوب</strong>
+                        <small>قطع غيار السيارات الصينية</small>
+                    </span>
+                </a>
+                <p class="footer-tag">صور معتمدة · توافق موثّق · توصيل لجميع المناطق</p>
+            </div>
+            <ul class="footer-links-inline">
+                <li><a href="collection.html" data-translate="all_parts">جميع القطع</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                <li><a href="policy.html" data-translate="footer_policy_return">سياسة الاسترجاع</a></li>
+            </ul>
+            <p class="footer-copy" data-translate="copyright">&copy; 2026 قطع الجنوب — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> <span data-translate="cart_title">سلة المشتريات</span></h3>
+            <button class="close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-translate="total">المجموع:</span><span id="cart-total-price">0.00 ر.س</span></div>
+            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()" data-translate="checkout_btn">إتمام الطلب بأمان</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=ux135"></script>
+</body>
+</html>

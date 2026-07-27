@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>سياسة الاسترجاع | قطع الجنوب</title>
+    <meta name="description" content="سياسة الاسترجاع والاستبدال في متجر قطع الجنوب خلال 14 يوماً من الشراء.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=ux135">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">
+                    <strong data-translate="logo_text">قطع الجنوب</strong>
+                    <small>قطع غيار موثوقة</small>
+                </span>
+            </a>
+            <div class="global-search-container">
+                <div class="global-search-input" style="position: relative;">
+                    <input type="text" id="global-search-input" placeholder="ابحث برقم القطعة (OEM)، الاسم، أو رقم الهيكل (VIN)..." data-translate-placeholder="search_placeholder" autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div id="global-search-loading" class="global-search-loading" hidden>
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري البحث...
+                    </div>
+                    <div id="global-search-vin-notice" class="global-search-vin-notice" hidden>
+                        <i class="fa-solid fa-car"></i> <span id="vin-vehicle-name"></span>
+                    </div>
+                    <div id="global-search-list"></div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon cart-trigger" type="button" aria-label="السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge cart-badge" style="display:none">0</span>
+                </button>
+                <button class="mobile-menu-btn" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="القائمة الرئيسية">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link" data-translate="home">الرئيسية</a>
+                    <div class="dropdown">
+                        <a href="#" class="nav-link"><span data-translate="brands">الماركات</span> <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="brands-dropdown-menu"></div>
+                    </div>
+                    <a href="collection.html" class="nav-link" data-translate="all_parts">جميع القطع</a>
+                    <a href="about.html" class="nav-link" data-translate="about">عن المتجر</a>
+                    <a href="contact.html" class="nav-link" data-translate="contact">تواصل معنا</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="content-page policy-page">
+        <div class="content-page-header">
+            <div class="page-breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span class="sep">/</span>
+                <span>سياسة الاسترجاع</span>
+            </div>
+            <h1 data-translate="policy_title">سياسة الاسترجاع</h1>
+            <p data-translate="policy_desc">يمكنك طلب الاسترجاع أو الاستبدال خلال 14 يوماً من الشراء، بشرط أن تكون القطعة بحالتها الأصلية ولم تُركَّب.</p>
+        </div>
+
+        <div class="policy-highlight">
+            <div class="policy-highlight-item">
+                <strong>14 يوم</strong>
+                <span>مهلة الاسترجاع</span>
+            </div>
+            <div class="policy-highlight-item">
+                <strong>غير مركّبة</strong>
+                <span>شرط القبول الأساسي</span>
+            </div>
+            <div class="policy-highlight-item">
+                <strong>يوم عمل</strong>
+                <span>لمراجعة الطلب</span>
+            </div>
+        </div>
+
+        <section class="content-panel policy-panel">
+            <h2>شروط الاسترجاع</h2>
+            <ul class="policy-terms">
+                <li>
+                    <span class="policy-term-title">حالة القطعة</span>
+                    <span class="policy-term-desc">تكون غير مركّبة وغير مستخدمة، وفي عبوتها الأصلية إن وُجدت.</span>
+                </li>
+                <li>
+                    <span class="policy-term-title">إثبات الشراء</span>
+                    <span class="policy-term-desc">إرفاق فاتورة الشراء أو رقم الطلب عند تقديم طلب الاسترجاع.</span>
+                </li>
+                <li>
+                    <span class="policy-term-title">القطع الكهربائية</span>
+                    <span class="policy-term-desc">لا تُقبل بعد فتحها إلا في حال عيب تصنيع مثبت.</span>
+                </li>
+                <li>
+                    <span class="policy-term-title">حالات الرفض</span>
+                    <span class="policy-term-desc">يُرفض الطلب إذا نتج الضرر عن سوء التركيب أو الاستخدام الخاطئ.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="content-panel policy-panel">
+            <h2>خطوات الاسترجاع</h2>
+            <ol class="policy-flow">
+                <li>
+                    <span class="policy-flow-num">1</span>
+                    <div>
+                        <strong>تقديم الطلب</strong>
+                        <p>أرسل طلب الاسترجاع عبر واتساب أو نموذج التواصل مع رقم الطلب.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="policy-flow-num">2</span>
+                    <div>
+                        <strong>المراجعة</strong>
+                        <p>نراجع الحالة خلال يوم عمل ونؤكد القبول أو البديل المناسب.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="policy-flow-num">3</span>
+                    <div>
+                        <strong>الشحن والاسترداد</strong>
+                        <p>بعد استلام القطعة وفحصها يتم الاستبدال أو استرداد المبلغ حسب الاتفاق.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <div id="checkout-sim" class="checkout-demo" style="display:none;">
+            <h2 class="text-success"><i class="fa-solid fa-circle-check"></i> <span data-translate="sim_checkout_title">تم تحويلك لصفحة الدفع (محاكاة)</span></h2>
+            <p data-translate="sim_checkout_desc">يتم هنا الربط مع منصة سلة (Salla) أو بوابة الدفع لاستكمال الشراء.</p>
+            <h3 id="checkout-details"></h3>
+        </div>
+
+        <section class="policy-cta">
+            <p>للاستفسار عن طلب أو استرجاع، تواصل معنا مباشرة.</p>
+            <div class="policy-cta-actions">
+                <a class="btn btn-primary" href="contact.html">تواصل معنا</a>
+                <a class="btn btn-outline" href="https://wa.me/966503156460" target="_blank" rel="noopener noreferrer">واتساب</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-shell">
+            <div class="footer-brand-block">
+                <a href="index.html" class="logo">
+                    <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">
+                        <strong data-translate="logo_text">قطع الجنوب</strong>
+                        <small>قطع غيار السيارات الصينية</small>
+                    </span>
+                </a>
+                <p class="footer-tag">صور معتمدة · توافق موثّق · توصيل لجميع المناطق</p>
+            </div>
+            <ul class="footer-links-inline">
+                <li><a href="collection.html" data-translate="all_parts">جميع القطع</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                <li><a href="policy.html" data-translate="footer_policy_return">سياسة الاسترجاع</a></li>
+            </ul>
+            <p class="footer-copy" data-translate="copyright">&copy; 2026 قطع الجنوب — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> <span data-translate="cart_title">سلة المشتريات</span></h3>
+            <button class="close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span data-translate="total">المجموع:</span><span id="cart-total-price">0.00 ر.س</span></div>
+            <button class="btn btn-primary btn-checkout" onclick="proceedToCheckout()" data-translate="checkout_btn">إتمام الطلب بأمان</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=ux135"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('checkout_simulated') === 'true') {
+                document.getElementById('checkout-sim').style.display = 'block';
+                document.getElementById('checkout-details').innerText = `عدد القطع: ${urlParams.get('items')} | المجموع: ${urlParams.get('total')} ر.س`;
+                localStorage.removeItem('qetaa_cart');
+                cart = [];
+                renderCart();
+            }
+        });
+    </script>
+</body>
+</html>

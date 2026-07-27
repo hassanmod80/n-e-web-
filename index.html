@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-translate="site_title">قطع الجنوب | المتجر الأول لقطع غيار السيارات الصينية</title>
+    <meta name="description" content="قطع الجنوب منصة سعودية لبيع قطع غيار السيارات الصينية مع صور معتمدة، أرقام OEM، وتوافق مركبات موثق.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="قطع الجنوب">
+    <meta property="og:description" content="قطع غيار سيارات صينية في السعودية مع بيانات OEM وتوافق موثق.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap">
+    <link rel="preconnect" href="http://127.0.0.1:8000">
+    <link rel="dns-prefetch" href="http://127.0.0.1:8000">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=ux135">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                <span class="logo-text">
+                    <strong data-translate="logo_text">قطع الجنوب</strong>
+                    <small>قطع غيار موثوقة</small>
+                </span>
+            </a>
+
+            <div class="global-search-container">
+                <div class="global-search-input" style="position: relative;">
+                    <input type="text" id="global-search-input" placeholder="ابحث برقم القطعة (OEM)، الاسم، أو رقم الهيكل (VIN)..." data-translate-placeholder="search_placeholder" autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div id="global-search-results" class="global-search-results" hidden>
+                    <div id="global-search-loading" class="global-search-loading" hidden>
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> جاري البحث...
+                    </div>
+                    <div id="global-search-vin-notice" class="global-search-vin-notice" hidden>
+                        <i class="fa-solid fa-car"></i> <span id="vin-vehicle-name"></span>
+                    </div>
+                    <div id="global-search-list"></div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-icon cart-trigger" type="button" aria-label="السلة">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge cart-badge" style="display:none">0</span>
+                </button>
+                <button class="mobile-menu-btn" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="القائمة الرئيسية">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active" data-translate="home">الرئيسية</a>
+                    <div class="dropdown">
+                        <a href="#" class="nav-link"><span data-translate="brands">الماركات</span> <i class="fa-solid fa-chevron-down"></i></a>
+                        <div class="dropdown-menu" id="brands-dropdown-menu"></div>
+                    </div>
+                    <a href="collection.html" class="nav-link" data-translate="all_parts">جميع القطع</a>
+                    <a href="about.html" class="nav-link" data-translate="about">عن المتجر</a>
+                    <a href="contact.html" class="nav-link" data-translate="contact">تواصل معنا</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+        <div class="container hero-content">
+            <div class="brand-mark animate-fade-up">قطع الجنوب</div>
+            <h1 class="hero-title animate-fade-up" style="animation-delay: 0.08s" data-translate="hero_title">
+                قطع غيار السيارات الصينية بالمواصفات الصحيحة
+            </h1>
+            <p class="hero-subtitle animate-fade-up" style="animation-delay: 0.16s" data-translate="hero_subtitle">
+                حدّد مركبتك أو أدخل رقم الهيكل لعرض القطع المتوافقة فقط.
+            </p>
+
+            <div class="parts-finder animate-fade-up" style="animation-delay: 0.24s">
+                <div class="parts-finder-tabs" role="tablist" aria-label="طريقة البحث">
+                    <button class="parts-finder-tab is-active" id="tab-vehicle" type="button" role="tab" aria-selected="true" onclick="switchSearchTab('vehicle')" data-translate="tab_vehicle">بالمركبة</button>
+                    <button class="parts-finder-tab" id="tab-vin" type="button" role="tab" aria-selected="false" onclick="switchSearchTab('vin')" data-translate="tab_vin">برقم الهيكل</button>
+                </div>
+
+                <div class="parts-finder-panel">
+                    <div id="form-vehicle" class="parts-finder-fields" role="tabpanel">
+                        <div class="parts-finder-field">
+                            <label class="parts-finder-label" for="search-brand" data-translate="select_brand">الماركة</label>
+                            <select id="search-brand" aria-label="الماركة">
+                                <option value="" data-translate="select_brand">اختر الماركة</option>
+                            </select>
+                        </div>
+                        <div class="parts-finder-field">
+                            <label class="parts-finder-label" for="search-model" data-translate="select_model">الموديل</label>
+                            <select id="search-model" disabled aria-label="الموديل">
+                                <option value="" data-translate="select_model">الموديل</option>
+                            </select>
+                        </div>
+                        <div class="parts-finder-field">
+                            <label class="parts-finder-label" for="search-year" data-translate="select_year">السنة</label>
+                            <select id="search-year" disabled aria-label="السنة">
+                                <option value="" data-translate="select_year">السنة</option>
+                            </select>
+                        </div>
+                        <div class="parts-finder-field">
+                            <label class="parts-finder-label" for="search-category" data-translate="select_engine">القسم</label>
+                            <select id="search-category" aria-label="القسم">
+                                <option value="" data-translate="select_engine">كل الأقسام</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary parts-finder-submit" id="btn-submit-search" type="button">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span data-translate="search_parts_btn">ابحث</span>
+                        </button>
+                    </div>
+
+                    <div id="form-vin" class="parts-finder-fields parts-finder-fields-vin" role="tabpanel" hidden>
+                        <div class="parts-finder-field parts-finder-field-grow">
+                            <label class="parts-finder-label" for="vin-input">رقم الهيكل (VIN)</label>
+                            <input type="text" id="vin-input" placeholder="أدخل رقم الهيكل المكوّن من 17 خانة" data-translate-placeholder="vin_input_placeholder" maxlength="17" autocomplete="off" spellcheck="false">
+                        </div>
+                        <button class="btn btn-primary parts-finder-submit" id="btn-submit-vin" type="button">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span data-translate="vin_btn">ابحث</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="parts-finder-hint" id="parts-finder-hint" data-translate="finder_hint">رقم الهيكل أدق — إن لم يتوفر اختر الماركة والموديل والسنة.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="brands-marquee" aria-hidden="true">
+        <div class="marquee-content" id="brands-marquee-content"></div>
+    </div>
+
+    <section class="container brands-showcase reveal-on-scroll" id="brands-section">
+        <div class="section-header section-header-stack">
+            <div class="section-heading">
+                <h2 class="section-title">ماركات السيارات الصينية</h2>
+                <p class="section-subtitle">اختر ماركة سيارتك لتصفح قطع الغيار المناسبة</p>
+            </div>
+            <a href="collection.html" class="btn btn-outline section-action" data-translate="view_all">عرض الكل <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+        <div class="brands-logo-grid" id="home-brands-grid">
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+            <div class="brand-logo-skeleton"></div>
+        </div>
+        <div class="section-more" id="brands-more-wrap" hidden>
+            <button type="button" class="btn btn-outline" id="brands-more-btn">عرض المزيد من الماركات</button>
+        </div>
+    </section>
+
+    <section class="container categories-showcase reveal-on-scroll" id="categories-section">
+        <div class="section-header section-header-stack">
+            <div class="section-heading">
+                <h2 class="section-title">تسوق حسب القسم</h2>
+                <p class="section-subtitle">أقسام القطع الأكثر طلباً لسيارتك الصينية</p>
+            </div>
+            <a href="collection.html" class="btn btn-outline section-action" data-translate="view_all">كل القطع <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+        <div class="parts-dir" id="home-category-cards" aria-label="أقسام القطع">
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+            <div class="parts-dir-skeleton"></div>
+        </div>
+    </section>
+
+    <section class="container mt-2 mb-3 reveal-on-scroll" id="products-section">
+        <div class="section-header">
+            <h2 class="section-title" data-translate="latest_parts_title">أحدث القطع المضافة</h2>
+            <a href="collection.html" class="btn btn-outline" data-translate="view_all">عرض الكل <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+        <div class="products-grid" id="latest-products-grid">
+            <div class="product-skeleton"></div>
+            <div class="product-skeleton"></div>
+            <div class="product-skeleton"></div>
+            <div class="product-skeleton"></div>
+        </div>
+        <div class="section-more products-all-wrap">
+            <a href="collection.html" class="btn btn-primary products-all-btn">
+                جميع المنتجات
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="container features-grid reveal-on-scroll">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 data-translate="feat_fitment_title">توافق موثّق</h3>
+            <p data-translate="feat_fitment_desc">قطع بصور معتمدة وبيانات OEM لضمان المطابقة الصحيحة لسيارتك.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3 data-translate="feat_shipping_title">شحن سريع</h3>
+            <p data-translate="feat_shipping_desc">توصيل لجميع مناطق المملكة بخيارات واضحة وآمنة.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3 data-translate="feat_support_title">دعم متخصص</h3>
+            <p data-translate="feat_support_desc">نساعدك في تحديد القطعة المناسبة بدقة قبل إتمام الطلب.</p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-shell">
+            <div class="footer-brand-block">
+                <a href="index.html" class="logo">
+                    <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-car-side"></i></span>
+                    <span class="logo-text">
+                        <strong data-translate="logo_text">قطع الجنوب</strong>
+                        <small>قطع غيار السيارات الصينية</small>
+                    </span>
+                </a>
+                <p class="footer-tag">صور معتمدة · توافق موثّق · توصيل لجميع المناطق</p>
+            </div>
+            <ul class="footer-links-inline">
+                <li><a href="collection.html" data-translate="all_parts">جميع القطع</a></li>
+                <li><a href="about.html" data-translate="about">من نحن</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                <li><a href="policy.html" data-translate="footer_policy_return">سياسة الاسترجاع</a></li>
+            </ul>
+            <p class="footer-copy" data-translate="copyright">&copy; 2026 قطع الجنوب — جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> <span data-translate="cart_title">سلة المشتريات</span></h3>
+            <button class="close-drawer" type="button"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span data-translate="total">المجموع:</span>
+                <span id="cart-total-price">0.00 ر.س</span>
+            </div>
+            <p class="cart-hint" id="cart-hint" data-translate="cart_hint_wa">بعد الطلب عبر واتساب، أرسل صورة رقم الهيكل لمصلحتك — عشان نجيب لك القطعة المضبوطة 100٪.</p>
+            <button class="btn btn-primary btn-checkout" type="button" onclick="proceedToCheckout()" data-translate="checkout_btn">إتمام الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+        <script>window.SALLA_LIVE = true;</script>
+    <script src="app.js?v=ux135" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof initHomePage === 'function') initHomePage();
+        });
+    </script>
+</body>
+</html>
