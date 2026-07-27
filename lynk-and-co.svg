@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="LYNK&CO">
+  <rect width="240" height="120" rx="18" fill="#0f121a"/>
+  <rect x="1.5" y="1.5" width="237" height="117" rx="16.5" fill="none" stroke="#00A0E3" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="48" cy="60" r="26" fill="#00A0E3"/>
+  <text x="48" y="67" text-anchor="middle" fill="#111111" font-family="Arial Black, Arial, sans-serif" font-size="18" font-weight="700">LY</text>
+  <text x="90" y="68" fill="#f5f6fa" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">LYNK&CO</text>
+</svg>
+
